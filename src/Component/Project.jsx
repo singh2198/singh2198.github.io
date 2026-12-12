@@ -80,65 +80,80 @@ const Project = () => {
   ];
 
   return (
-    <div id="projects" name="Project" className="min-h-screen bg-gradient-to-b from-gray-800 to-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
+    <section
+      id="projects"
+      name="Project"
+      className="relative min-h-screen bg-gradient-to-b from-gray-800 to-gray-900 text-white py-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
+    >
+      <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 -right-24 h-72 w-72 rounded-full bg-purple-500/10 blur-3xl" />
+
+      <div className="relative max-w-6xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
+          <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
             Projects
           </h2>
+          <div className="mx-auto mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-blue-400 to-purple-500" />
+          <p className="mt-4 text-sm sm:text-base text-gray-400 max-w-xl mx-auto">
+            A few things I've built recently, tap a card's buttons to view the live demo or source code.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {projects.map(({ id, src, title, github, nitlify, discreption, techstack }) => (
-            <div
+            <article
               key={id}
-              className="bg-gray-800 rounded-lg overflow-hidden shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl border border-gray-700"
+              className="group flex flex-col bg-gray-800/80 backdrop-blur rounded-2xl overflow-hidden border border-gray-700 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/60 hover:shadow-blue-500/10 hover:shadow-2xl"
             >
-              <div className="relative overflow-hidden">
+              <div className="relative aspect-video overflow-hidden bg-gray-900">
                 <img
                   src={src}
                   alt={title}
-                  className="w-full h-48 object-cover transform transition-transform duration-300 hover:scale-110"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
-                  <a
-                    href={github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-2 rounded-full bg-gray-800 hover:bg-blue-500 transition-colors duration-300"
-                  >
-                    <FaGithub size={24} className="text-white" />
-                  </a>
-                  <a
-                    href={nitlify}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-2 rounded-full bg-gray-800 hover:bg-blue-500 transition-colors duration-300"
-                  >
-                    <RxLink2 size={24} className="text-white" />
-                  </a>
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-gray-900/70 via-transparent to-transparent" />
               </div>
 
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-blue-400 mb-2">{title}</h3>
-                <p className="text-gray-300 text-sm mb-4">{discreption}</p>
-                <div className="flex flex-wrap gap-2">
-                  {techstack.split(',').map((tech, index) => (
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 className="text-lg sm:text-xl font-bold text-blue-400 mb-2">{title}</h3>
+                <p className="text-gray-300 text-sm leading-relaxed mb-4">{discreption}</p>
+
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {techstack.split(",").map((tech, index) => (
                     <span
                       key={index}
-                      className="px-3 py-1 bg-gray-700 rounded-full text-sm text-blue-300 hover:bg-blue-500 hover:text-white transition-colors duration-300"
+                      className="px-2.5 py-1 bg-gray-700/70 rounded-full text-xs text-blue-300"
                     >
                       {tech.trim()}
                     </span>
                   ))}
                 </div>
+
+                <div className="mt-auto grid grid-cols-2 gap-3">
+                  <a
+                    href={nitlify}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 px-4 py-2.5 text-sm font-medium text-white transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  >
+                    <RxLink2 size={18} /> Live Demo
+                  </a>
+                  <a
+                    href={github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-600 px-4 py-2.5 text-sm font-medium text-gray-200 transition hover:border-blue-400 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  >
+                    <FaGithub size={18} /> Code
+                  </a>
+                </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

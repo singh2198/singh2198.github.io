@@ -1,5 +1,7 @@
 import React from "react";
 import { MdOutlineFileDownload } from "react-icons/md";
+import Typewriter from "typewriter-effect";
+import profile from "../assets/akash-pic.jpg";
 
 const Home = () => {
   function resume(e) {
@@ -25,6 +27,14 @@ const Home = () => {
       className="min-h-screen bg-gradient-to-b from-gray-900 to-black text-white flex items-center justify-center px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-4xl mx-auto text-center space-y-8">
+        <div className="flex justify-center">
+          <img
+            src={profile}
+            alt="Akash Singh"
+            className="h-32 w-32 sm:h-40 sm:w-40 rounded-full object-cover border-4 border-blue-500/60 shadow-lg shadow-blue-500/30 transition-transform duration-300 hover:scale-110 hover:rotate-3"
+          />
+        </div>
+
         <div className="relative inline-block">
           <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full blur-3xl opacity-20 animate-pulse"></div>
           <h1 className="relative text-5xl sm:text-7xl font-bold tracking-tight">
@@ -34,8 +44,21 @@ const Home = () => {
           </h1>
         </div>
 
-        <p className="text-xl sm:text-2xl text-gray-300 font-medium">
-          Hey, I'm a full stack developer.
+        <p className="text-xl sm:text-2xl text-gray-300 font-medium min-h-[2rem]">
+          <Typewriter
+            options={{
+              loop: true,
+              autoStart: true,
+              delay: 55,
+              deleteSpeed: 30,
+              strings: [
+                "Hey, I'm a Full Stack Developer.",
+                "I build scalable MERN apps.",
+                "I design Micro Frontends.",
+                "I create AI-powered workflows.",
+              ],
+            }}
+          />
         </p>
 
         <div className="flex justify-center mt-8">
